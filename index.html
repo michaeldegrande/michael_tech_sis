@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet">
+  <title>Michael Tecnologia e Sistemas</title>
+
+  <style>
+    body {
+      font-family: "Roboto-Serif", serif;
+      font-style: normal;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    body p {
+      font-size: 1.2em;
+    }
+
+.sobre-mim-conteudo {
+  display: flex;
+  align-items: center;   /* alinha verticalmente */
+  gap: 20px;             /* controla a distância entre foto e texto */
+}
+
+.foto-circular {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+    /* HEADER */
+    header {
+      font-family: "Lato", serif;
+      height: 200px;
+      background: 
+        linear-gradient(to left, rgba(5, 5, 5, 0.95) 5%, rgba(0,0,0,0.5) 15%, rgba(0,0,0,0.2)),
+        url('cabecalho.png');
+      background-size: cover;
+      background-position: 85% 60%;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 2.0em;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    header p {
+      font-size: 0.9em;
+      margin: 5px 0 0;
+      opacity: 0.9;
+    }
+
+    /* NAV */
+    nav {
+      background: #222;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00C6FF;
+    }
+
+    /* SEÇÕES */
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 1.7em;
+      color: #007BFF;
+      margin-bottom: 20px;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #007BFF, #00C6FF);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    /* CARDS1 */
+    .cards1 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card1 {
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card1::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #007BFF, #00C6FF);
+    }
+
+    .card1:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #ff3b2f, #ff6a00);
+      color: #fff;
+      padding: 18px 25px;
+      text-align: center;
+      font-size: 1.1em;
+      font-weight: 600;
+      margin: 40px auto;
+      border-radius: 12px;
+      cursor: pointer;
+      max-width: 500px;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: 0.5s;
+    }
+
+    .cta:hover::after {
+      left: 100%;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    #contato a {
+    text-decoration: none;
+    color: #007BFF;
+    font-weight: 500;
+    position: relative;
+    }
+
+    #contato a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: #00C6FF;
+    transition: width 0.3s ease;
+    }
+
+    #contato a:hover::after {
+    width: 100%;
+    }
+
+#portfolio {
+  padding: 50px 20px;
+  background: #d3f1ff;
+  text-align: center;
+}
+
+#portfolio h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.portfolio-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.portfolio-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.portfolio-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #007BFF;
+}
+
+.portfolio-card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.portfolio-card a {
+  text-decoration: none;
+  color: #00C6FF;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.portfolio-card a:hover {
+  color: #007BFF;
+}
+
+    /* WHATSAPP FIXO */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9em;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      header {
+        height: 190px;
+        background-position: right center;
+      }
+
+      header h1 {
+        font-size: 1.4em;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 0.9em;
+      }
+
+      body p {
+      font-size: 1.1em;
+      }
+
+      footer {
+      font-size: 0.6em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="titulo">Michael Tecnologia e Sistemas</h1>
+    <p id="subtitulo">Transformando ideias em resultados</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <section id="sobre">
+    <h2>Sobre Mim</h2>
+    <div class="foto-container">
+      <img src="minha_foto.jpeg" alt="Minha Foto" class="foto-circular">
+    </div>
+    <p>
+      Olá, eu sou o Michael Degrande!<br><br>
+      Desenvolvedor focado em criar soluções digitais simples, eficientes e que realmente ajudam empresas a crescer.<br><br>
+
+      Comecei minha jornada na tecnologia estudando Desenvolvimento de Sistemas...<br><br>
+
+      Com o tempo, fui evoluindo...<br><br>
+
+      Meu foco não é apenas “fazer um sistema”, mas resolver problemas reais.
+    </p>
+  </section>
+
+  <!-- CARDS -->
+  <section>
+    <h2>Por que me escolher?</h2>
+    <div class="cards">
+      <div class="card"> Foco em resultado real</div>
+      <div class="card"> Entregas rápidas</div>
+      <div class="card"> Comunicação clara</div>
+      <div class="card"> Suporte contínuo</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta" onclick="window.open('https://wa.me/5516981369658?text=Olá,%20Michael!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20orçamento.')">
+    Clique aqui para fazer seu orçamento!
+  </div><br>
+
+  <section id="servicos">
+    <h2>Serviços</h2>
+    <div class="cards1">
+      <div class="card1">Consultoria personalizada</div>
+      <div class="card1">Desenvolvimento Web</div>
+      <div class="card1">Configuração de loja virtual (Nuvemshop, Shopify)</div>
+      <div class="card1">Bots e automações</div>
+      <div class="card1">Automação com Arduino</div>
+      <div class="card1">Manutenção de sistemas</div>
+      <div class="card1">Suporte contínuo</div>
+    </div>
+  </section>
+
+  <div class="cta" onclick="window.open('https://wa.me/5516981369658?text=Olá,%20Michael!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20orçamento.')">
+    Não perca tempo! Clique aqui e peça já seu orçamento!
+  </div>
+
+  <section id="portfolio">
+  <h2>Portfólio</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <h3>Projeto 123 Case</h3>
+      <p>Configuração de loja virtual</p>
+      <a href="https://www.123case.com.br">Ver mais</a>
+    </div>
+    <div class="portfolio-card">
+      <h3>Projeto Plastico Land</h3>
+      <p>Configuração de loja virtual</p>
+      <a href="https://www.plasticoland.com.br">Ver mais</a>
+    </div>
+    <div class="portfolio-card">
+      <h3>Projeto Impritex</h3>
+      <p>Landing page básica</p>
+      <a href="https://www.impritex.com.br">Ver mais</a>
+    </div>
+  </div>
+</section>
+
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>
+    <i class="fa-solid fa-envelope"></i>
+    Email: <a href="mailto:michaeltechsis@gmail.com?subject=Contato20%pelo20%site&body=Olá,20%estava20%navegando20%pelo20%site20%e20%gostaria20%de20%fazer20%um20%orçamento.">michaeltechsis@gmail.com</a><br>
+    </p>
+    <p>
+    <i class="fa-solid fa-phone"></i>
+    Telefone: <a href="https://wa.me/5516981369658?text=Olá,20%Michael!20%Vi20%seu20%site20%e20%gostaria20%de20%um20%orçamento.">(16) 98136-9658</a>
+    </p>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta" onclick="window.open('https://wa.me/5516981369658?text=Olá,20%Michael!20%Vi20%seu20%site20%e20%gostaria20%de20%um20%orçamento.')">
+    🚀 Entre em contato agora e tire sua ideia do papel!
+  </div>
+
+  <!-- BOTÃO FIXO -->
+  <a class="whatsapp" href="https://wa.me/5516981369658?text=Olá,20%Michael!20%Vi20%seu20%site20%e20%gostaria20%de20%um20%orçamento." target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <p>&copy; <span id="ano"></span> - Michael Tecnologia e Sistemas. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+// CTAs (texto vindo da direita)
+gsap.utils.toArray(".cta").forEach(el => {
+  // animação de entrada
+  gsap.from(el, {
+    scrollTrigger: {
+      trigger: el,
+      start: "top 85%",
+      toggleActions: "play none none none"
+    },
+    y: -40,
+    opacity: 0,
+    duration: 1.2,
+    ease: "power2.out",
+    onComplete: () => {
+      // animação de flutuar contínua
+      gsap.to(el, {
+        y: "+=15",       // sobe/desce 15px
+        duration: 2,     // tempo da oscilação
+        ease: "power1.inOut",
+        repeat: -1,      // infinito
+        yoyo: true       // vai e volta
+      });
+    }
+  });
+});
+
+
+// animação de entrada suave
+gsap.from(".foto-circular", {
+  y: -40,          // deslocamento pequeno
+  opacity: 0,
+  duration: 1.2,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: ".foto-container",
+    start: "top 85%",
+    toggleActions: "play none none none"
+  },
+  onComplete: () => {
+    // flutuação contínua
+    gsap.to(".foto-circular", {
+      y: "+=10",        // sobe/desce 10px
+      duration: 2,
+      ease: "power1.inOut",
+      repeat: -1,       // infinito
+      yoyo: true        // vai e volta
+    });
+  }
+});
+
+
+  // Atualiza automaticamente o ano no rodapé
+  document.getElementById("ano").textContent = new Date().getFullYear();
+ </script>
+
+</body>
+</html>
